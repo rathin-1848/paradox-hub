@@ -1,0 +1,15 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root.dark { --bg: 11 15 25; --card: 21 28 44; --fg: 241 245 249; --mute: 148 163 184; --line: 51 65 85; --link: 34 211 238; }
+:root.light { --bg: 248 250 252; --card: 255 255 255; --fg: 11 15 25; --mute: 71 85 105; --line: 203 213 225; --link: 109 40 217; }
+body { @apply bg-bg text-fg font-sans antialiased; }
+.dark body { background-image: radial-gradient(60rem 30rem at 80% -10%, rgb(124 58 237 / .18), transparent), radial-gradient(40rem 25rem at 0% 20%, rgb(34 211 238 / .08), transparent); background-attachment: fixed; }
+.glass { @apply bg-card/70 backdrop-blur border border-line/70; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply btn bg-primary text-white hover:bg-secondary; }
+.btn-ghost { @apply btn border border-line hover:bg-fg/5; }
+.chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-mute; }
+:focus-visible { outline: 2px solid rgb(var(--link)); outline-offset: 2px; border-radius: 6px; }
+.orbit-a { transform-origin: 160px 160px; animation: spin 28s linear infinite; }
+.orbit-b { transform-origin: 160px 160px; animation: spin 46s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .orbit-a, .orbit-b { animation: none; } * { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
